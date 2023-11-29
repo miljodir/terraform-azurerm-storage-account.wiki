@@ -11,8 +11,8 @@ while the rest of the wiki page is generated from the release process.
 To use this module in your Terraform, use the below source value.
 
 ```hcl
-module "my_" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account////?ref=/1.0.0"
+module "main" {
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -65,6 +65,7 @@ No modules.
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | DNS Resource Group Name where resources should be placed. | `string` | `"p-dns-pri"` | no |
 | <a name="input_enable_advanced_threat_protection"></a> [enable\_advanced\_threat\_protection](#input\_enable\_advanced\_threat\_protection) | Enable or disable advanced threat protection? Defaults to false. | `bool` | `false` | no |
 | <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Is versioning enabled? Default to false. | `bool` | `false` | no |
+| <a name="input_https_only"></a> [https\_only](#input\_https\_only) | Is HTTPS only enabled? Defaults to true. Must be false for using NFS protocol towards Azure Files. | `bool` | `true` | no |
 | <a name="input_is_hns_enabled"></a> [is\_hns\_enabled](#input\_is\_hns\_enabled) | Is Hierarchical Namespace enabled? This can be used with Azure Data Lake Storage Gen 2. Defaults to false. | `bool` | `false` | no |
 | <a name="input_last_access_time_enabled"></a> [last\_access\_time\_enabled](#input\_last\_access\_time\_enabled) | Is the last access time based tracking enabled? Default to false. | `bool` | `false` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location where resources should be placed. | `string` | `"norwayeast"` | no |
@@ -91,10 +92,17 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.0 (2023-11-29)
+* PR [#4](https://github.com/miljodir/terraform-azurerm-storage-account/pull/4) - Add improvements to logic
+
+```
+Do not create random_string unless needed
+Add support for overriding https_only flag
+```
+
 ## 1.0.0 (2023-11-29)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-storage-account/pull/3) - New attempt at creating tag
 
 ```
 Trigger initial release of pre-exiting module
 ```
-
