@@ -1,0 +1,100 @@
+<!--
+Replace this comment with an introduction about the module!
+Text and markdown up here will be preserved over time,
+while the rest of the wiki page is generated from the release process.
+-->
+
+<!-- WARNING: Sections below this comment will be replaced and/or added to automatically. -->
+
+<!-- BEGIN DOCS -->
+# Module Location
+To use this module in your Terraform, use the below source value.
+
+```hcl
+module "my_" {
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account////?ref=/1.0.0"
+
+  # also any inputs for the module (see below)
+}
+```
+
+# Module Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
+| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | ~> 3.0 |
+| <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [azurerm_advanced_threat_protection.atp](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/advanced_threat_protection) | resource |
+| [azurerm_private_dns_a_record.pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
+| [azurerm_private_endpoint.pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
+| [azurerm_storage_account.account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
+| [random_string.unique](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) | resource |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource Group Name where resources should be placed. | `string` | n/a | yes |
+| <a name="input_access_tier"></a> [access\_tier](#input\_access\_tier) | The access tier for the storage account. Defaults to Hot. | `string` | `"Hot"` | no |
+| <a name="input_account_kind"></a> [account\_kind](#input\_account\_kind) | The type of storage account. Defaults to StorageV2. Valid options are BlobStorage, BlockBlobStorage, FileStorage, Storage and StorageV2. | `string` | `"StorageV2"` | no |
+| <a name="input_allow_nested_items_to_be_public"></a> [allow\_nested\_items\_to\_be\_public](#input\_allow\_nested\_items\_to\_be\_public) | Allow nested items to be public? Defaults to true. | `bool` | `true` | no |
+| <a name="input_blob_soft_delete_retention_days"></a> [blob\_soft\_delete\_retention\_days](#input\_blob\_soft\_delete\_retention\_days) | Specifies the number of days that the blob should be retained, between 1 and 365 days. Defaults to 7 | `number` | `7` | no |
+| <a name="input_change_feed_enabled"></a> [change\_feed\_enabled](#input\_change\_feed\_enabled) | Is the blob service properties for change feed events enabled? Defaults to false. | `bool` | `false` | no |
+| <a name="input_container_soft_delete_retention_days"></a> [container\_soft\_delete\_retention\_days](#input\_container\_soft\_delete\_retention\_days) | Specifies the number of days that the container should be retained, between 1 and 365 days. Defaults to 7 | `number` | `7` | no |
+| <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | DNS Resource Group Name where resources should be placed. | `string` | `"p-dns-pri"` | no |
+| <a name="input_enable_advanced_threat_protection"></a> [enable\_advanced\_threat\_protection](#input\_enable\_advanced\_threat\_protection) | Enable or disable advanced threat protection? Defaults to false. | `bool` | `false` | no |
+| <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Is versioning enabled? Default to false. | `bool` | `false` | no |
+| <a name="input_is_hns_enabled"></a> [is\_hns\_enabled](#input\_is\_hns\_enabled) | Is Hierarchical Namespace enabled? This can be used with Azure Data Lake Storage Gen 2. Defaults to false. | `bool` | `false` | no |
+| <a name="input_last_access_time_enabled"></a> [last\_access\_time\_enabled](#input\_last\_access\_time\_enabled) | Is the last access time based tracking enabled? Default to false. | `bool` | `false` | no |
+| <a name="input_location"></a> [location](#input\_location) | Location where resources should be placed. | `string` | `"norwayeast"` | no |
+| <a name="input_min_tls_version"></a> [min\_tls\_version](#input\_min\_tls\_version) | Minimum TLS version. Defaults to 1.2 as the older ones are considered insecure. | `string` | `"TLS1_2"` | no |
+| <a name="input_network_rules"></a> [network\_rules](#input\_network\_rules) | Network rules restricing access to the storage account. | <pre>object({<br>    default_action      = optional(string)<br>    bypass              = optional(list(string)),<br>    ip_rules            = optional(list(string)),<br>    subnet_ids          = optional(list(string)),<br>    private_link_access = optional(list(object({ endpoint_resource_id = string, endpoint_tenant_id = string })), [])<br>  })</pre> | <pre>{<br>  "bypass": [<br>    "AzureServices"<br>  ],<br>  "default_action": "Deny",<br>  "ip_rules": [],<br>  "private_link_access": [],<br>  "subnet_ids": []<br>}</pre> | no |
+| <a name="input_nfsv3_enabled"></a> [nfsv3\_enabled](#input\_nfsv3\_enabled) | Is the NFS protocol enabled for the Blob service? Defaults to false. | `bool` | `false` | no |
+| <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `null` | no |
+| <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
+| <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
+| <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
+| <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
+| <a name="input_storage_account_name"></a> [storage\_account\_name](#input\_storage\_account\_name) | Name of your storage account if you want explicit naming. Defaults to a combination of workloadname, prefix, and a random string. | `string` | `null` | no |
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Subnet resource Id for private endpoints. | `string` | `null` | no |
+| <a name="input_unique"></a> [unique](#input\_unique) | Provide a unique string if you want to use an already generated one. | `string` | `null` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_storage_account"></a> [storage\_account](#output\_storage\_account) | Output from all values for the created storage account. |
+<!-- END_TF_DOCS -->
+<!-- END DOCS -->
+
+
+# Changelog
+<!-- CHANGELOG MARKER -->
+## 1.0.0 (2023-11-29)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-storage-account/pull/3) - New attempt at creating tag
+
+```
+Trigger initial release of pre-exiting module
+```
+
