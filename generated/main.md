@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.1.1"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.1.5"
 
   # also any inputs for the module (see below)
 }
@@ -85,6 +85,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_private_endpoints"></a> [private\_endpoints](#output\_private\_endpoints) | Outputs private endpoints created for the storage account. |
 | <a name="output_storage_account"></a> [storage\_account](#output\_storage\_account) | Output from all values for the created storage account. |
 <!-- END_TF_DOCS -->
 <!-- END DOCS -->
@@ -92,6 +93,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.5 (2024-02-01)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-storage-account/pull/6) - adds private endpoints to output
+
+```
+adds private endpoints to output
+```
+
 ## 1.1.1 (2023-11-30)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-storage-account/pull/5) - Fix logic if unique string is missing
 
