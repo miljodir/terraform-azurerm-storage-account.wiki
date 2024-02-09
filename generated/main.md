@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.1.5"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.1.10"
 
   # also any inputs for the module (see below)
 }
@@ -75,6 +75,7 @@ No modules.
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
 | <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
+| <a name="input_sftp_enabled"></a> [sftp\_enabled](#input\_sftp\_enabled) | Is SFTP enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
 | <a name="input_storage_account_name"></a> [storage\_account\_name](#input\_storage\_account\_name) | Name of your storage account if you want explicit naming. Defaults to a combination of workloadname, prefix, and a random string. | `string` | `null` | no |
@@ -93,6 +94,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.10 (2024-02-09)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-storage-account/pull/8) - Update inputs
+
+```
+Overrides new default value from azurerm proivder version 3.91.0
+```
+
 ## 1.1.5 (2024-02-01)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-storage-account/pull/6) - adds private endpoints to output
 
