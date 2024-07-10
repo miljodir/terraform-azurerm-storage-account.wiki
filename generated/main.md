@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -59,10 +59,12 @@ No modules.
 | <a name="input_access_tier"></a> [access\_tier](#input\_access\_tier) | The access tier for the storage account. Defaults to Hot. | `string` | `"Hot"` | no |
 | <a name="input_account_kind"></a> [account\_kind](#input\_account\_kind) | The type of storage account. Defaults to StorageV2. Valid options are BlobStorage, BlockBlobStorage, FileStorage, Storage and StorageV2. | `string` | `"StorageV2"` | no |
 | <a name="input_allow_nested_items_to_be_public"></a> [allow\_nested\_items\_to\_be\_public](#input\_allow\_nested\_items\_to\_be\_public) | Allow nested items to be public? Defaults to true. | `bool` | `true` | no |
+| <a name="input_allowed_copy_scope"></a> [allowed\_copy\_scope](#input\_allowed\_copy\_scope) | Limit the copy scope of incoming data to the storage account. Defaults to AAD. | `string` | `"AAD"` | no |
 | <a name="input_azure_files_authentication"></a> [azure\_files\_authentication](#input\_azure\_files\_authentication) | - `directory_type` - (Required) Specifies the directory service used. Possible values are `AADDS`, `AD` and `AADKERB`.<br><br>---<br>`active_directory` block supports the following:<br>- `domain_guid` - (Required) Specifies the domain GUID.<br>- `domain_name` - (Required) Specifies the primary domain that the AD DNS server is authoritative for.<br>- `domain_sid` - (Required) Specifies the security identifier (SID).<br>- `forest_name` - (Required) Specifies the Active Directory forest.<br>- `netbios_domain_name` - (Required) Specifies the NetBIOS domain name.<br>- `storage_sid` - (Required) Specifies the security identifier (SID) for Azure Storage. | <pre>object({<br>    directory_type = string<br>    active_directory = optional(object({<br>      domain_guid         = optional(string, null)<br>      domain_name         = optional(string, null)<br>      domain_sid          = optional(string, " ")<br>      forest_name         = optional(string, " ")<br>      netbios_domain_name = optional(string, " ")<br>      storage_sid         = optional(string, " ")<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_blob_soft_delete_retention_days"></a> [blob\_soft\_delete\_retention\_days](#input\_blob\_soft\_delete\_retention\_days) | Specifies the number of days that the blob should be retained, between 1 and 365 days. Defaults to 7 | `number` | `7` | no |
 | <a name="input_change_feed_enabled"></a> [change\_feed\_enabled](#input\_change\_feed\_enabled) | Is the blob service properties for change feed events enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_container_soft_delete_retention_days"></a> [container\_soft\_delete\_retention\_days](#input\_container\_soft\_delete\_retention\_days) | Specifies the number of days that the container should be retained, between 1 and 365 days. Defaults to 7 | `number` | `7` | no |
+| <a name="input_cross_tenant_replication_enabled"></a> [cross\_tenant\_replication\_enabled](#input\_cross\_tenant\_replication\_enabled) | Is support for cross-tenant replication enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | DNS Resource Group Name where resources should be placed. | `string` | `"p-dns-pri"` | no |
 | <a name="input_enable_advanced_threat_protection"></a> [enable\_advanced\_threat\_protection](#input\_enable\_advanced\_threat\_protection) | Enable or disable advanced threat protection? Defaults to false. | `bool` | `false` | no |
 | <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Is versioning enabled? Default to false. | `bool` | `false` | no |
@@ -95,6 +97,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2024-07-10)
+* PR [#9](https://github.com/miljodir/terraform-azurerm-storage-account/pull/9) - Limit copy scopes and cross tenant replication
+
+```
+Implements support for more security best practices
+```
+
 ## 1.2.0 (2024-02-15)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-storage-account/pull/7) - Exclude blob_properties for filestorage, support azure_files_authenticatino
 
