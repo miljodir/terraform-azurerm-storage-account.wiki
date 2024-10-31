@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.3.4"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.4.0"
 
   # also any inputs for the module (see below)
 }
@@ -81,6 +81,7 @@ No modules.
 | <a name="input_sftp_enabled"></a> [sftp\_enabled](#input\_sftp\_enabled) | Is SFTP enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
+| <a name="input_static_website"></a> [static\_website](#input\_static\_website) | Static website configuration. | <pre>object({<br>    index_document     = optional(string)<br>    error_404_document = optional(string)<br>  })</pre> | `null` | no |
 | <a name="input_storage_account_name"></a> [storage\_account\_name](#input\_storage\_account\_name) | Name of your storage account if you want explicit naming. Defaults to a combination of workloadname, prefix, and a random string. | `string` | `null` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Subnet resource Id for private endpoints. | `string` | `null` | no |
 | <a name="input_unique"></a> [unique](#input\_unique) | Provide a unique string if you want to use an already generated one. | `string` | `null` | no |
@@ -97,6 +98,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.0 (2024-10-31)
+* PR [#14](https://github.com/miljodir/terraform-azurerm-storage-account/pull/14) - adds support for setting static website on storage account
+
+```
+adds support for setting static website on storage account
+```
+
 ## 1.3.4 (2024-09-02)
 * PR [#12](https://github.com/miljodir/terraform-azurerm-storage-account/pull/12) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
 
