@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.4.1"
 
   # also any inputs for the module (see below)
 }
@@ -98,6 +98,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.1 (2025-01-15)
+* PR [#15](https://github.com/miljodir/terraform-azurerm-storage-account/pull/15) - ignore changes to private_dns_zone_group
+
+```
+ignore changes to private_dns_zone_group in private endpoint resources
+```
+
 ## 1.4.0 (2024-10-31)
 * PR [#14](https://github.com/miljodir/terraform-azurerm-storage-account/pull/14) - adds support for setting static website on storage account
 
