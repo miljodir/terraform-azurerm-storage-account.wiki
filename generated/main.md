@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.5.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.6.0"
 
   # also any inputs for the module (see below)
 }
@@ -34,7 +34,6 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | > 3.0, < 5.0 |
-| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | > 3.0, < 5.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 
 ## Modules
@@ -48,7 +47,6 @@ module "main" {
 | Name | Type |
 |------|------|
 | [azurerm_advanced_threat_protection.atp](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/advanced_threat_protection) | resource |
-| [azurerm_private_dns_a_record.pe_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
 | [azurerm_private_endpoint.pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_storage_account.account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
 | [random_string.unique](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) | resource |
@@ -100,6 +98,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.0 (2025-02-04)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-storage-account/pull/18) - removes dns record from module
+
+```
+removes dns record from module
+```
+
 ## 1.5.0 (2025-01-28)
 * PR [#17](https://github.com/miljodir/terraform-azurerm-storage-account/pull/17) - Ensure resources prefixed "d-" get automatic openings
 
