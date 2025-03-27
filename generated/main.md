@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.6.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.7.0"
 
   # also any inputs for the module (see below)
 }
@@ -67,6 +67,7 @@ module "main" {
 | <a name="input_cross_tenant_replication_enabled"></a> [cross\_tenant\_replication\_enabled](#input\_cross\_tenant\_replication\_enabled) | Is support for cross-tenant replication enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | DNS Resource Group Name where resources should be placed. | `string` | `"p-dns-pri"` | no |
 | <a name="input_enable_advanced_threat_protection"></a> [enable\_advanced\_threat\_protection](#input\_enable\_advanced\_threat\_protection) | Enable or disable advanced threat protection? Defaults to false. | `bool` | `false` | no |
+| <a name="input_enable_soft_delete"></a> [enable\_soft\_delete](#input\_enable\_soft\_delete) | Enable or disable soft delete for blobs and containers. | `bool` | `true` | no |
 | <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Is versioning enabled? Default to false. | `bool` | `false` | no |
 | <a name="input_https_only"></a> [https\_only](#input\_https\_only) | Is HTTPS only enabled? Defaults to true. Must be false for using NFS protocol towards Azure Files. | `bool` | `true` | no |
 | <a name="input_is_hns_enabled"></a> [is\_hns\_enabled](#input\_is\_hns\_enabled) | Is Hierarchical Namespace enabled? This can be used with Azure Data Lake Storage Gen 2. Defaults to false. | `bool` | `false` | no |
@@ -98,6 +99,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.0 (2025-03-27)
+* PR [#19](https://github.com/miljodir/terraform-azurerm-storage-account/pull/19) - adds option to disable soft delete
+
+```
+adds option to disable soft delete
+```
+
 ## 1.6.0 (2025-02-04)
 * PR [#18](https://github.com/miljodir/terraform-azurerm-storage-account/pull/18) - removes dns record from module
 
