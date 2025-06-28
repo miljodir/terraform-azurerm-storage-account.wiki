@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.7.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.7.1"
 
   # also any inputs for the module (see below)
 }
@@ -67,6 +67,7 @@ module "main" {
 | <a name="input_cross_tenant_replication_enabled"></a> [cross\_tenant\_replication\_enabled](#input\_cross\_tenant\_replication\_enabled) | Is support for cross-tenant replication enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | DNS Resource Group Name where resources should be placed. | `string` | `"p-dns-pri"` | no |
 | <a name="input_enable_advanced_threat_protection"></a> [enable\_advanced\_threat\_protection](#input\_enable\_advanced\_threat\_protection) | Enable or disable advanced threat protection? Defaults to false. | `bool` | `false` | no |
+| <a name="input_enable_restore_policy"></a> [enable\_restore\_policy](#input\_enable\_restore\_policy) | Is restore policy enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_enable_soft_delete"></a> [enable\_soft\_delete](#input\_enable\_soft\_delete) | Enable or disable soft delete for blobs and containers. | `bool` | `true` | no |
 | <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Is versioning enabled? Default to false. | `bool` | `false` | no |
 | <a name="input_https_only"></a> [https\_only](#input\_https\_only) | Is HTTPS only enabled? Defaults to true. Must be false for using NFS protocol towards Azure Files. | `bool` | `true` | no |
@@ -79,6 +80,7 @@ module "main" {
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
 | <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
+| <a name="input_restore_policy_days"></a> [restore\_policy\_days](#input\_restore\_policy\_days) | Specifies the number of days that the restore policy should be retained, between 1 and 365 days. Defaults to 7 | `number` | `35` | no |
 | <a name="input_sftp_enabled"></a> [sftp\_enabled](#input\_sftp\_enabled) | Is SFTP enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
@@ -99,6 +101,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.1 (2025-06-28)
+* PR [#20](https://github.com/miljodir/terraform-azurerm-storage-account/pull/20) - Add proerty set by azure backup
+
+```
+Ensure TF does not override properties set by azure backup
+```
+
 ## 1.7.0 (2025-03-27)
 * PR [#19](https://github.com/miljodir/terraform-azurerm-storage-account/pull/19) - adds option to disable soft delete
 
