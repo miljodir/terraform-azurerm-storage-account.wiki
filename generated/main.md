@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.7.1"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.7.2"
 
   # also any inputs for the module (see below)
 }
@@ -80,7 +80,7 @@ module "main" {
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
 | <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
-| <a name="input_restore_policy_days"></a> [restore\_policy\_days](#input\_restore\_policy\_days) | Specifies the number of days that the restore policy should be retained, between 1 and 365 days. Defaults to 7 | `number` | `35` | no |
+| <a name="input_restore_policy_days"></a> [restore\_policy\_days](#input\_restore\_policy\_days) | Specifies the number of days that the restore policy should be retained, between 1 and 365 days. Defaults to 7 | `number` | `30` | no |
 | <a name="input_sftp_enabled"></a> [sftp\_enabled](#input\_sftp\_enabled) | Is SFTP enabled? Defaults to false. | `bool` | `false` | no |
 | <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
@@ -101,6 +101,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.2 (2025-07-02)
+* PR [#21](https://github.com/miljodir/terraform-azurerm-storage-account/pull/21) - Correct default
+
+```
+Correct default value for accounts with backup enabled.
+```
+
 ## 1.7.1 (2025-06-28)
 * PR [#20](https://github.com/miljodir/terraform-azurerm-storage-account/pull/20) - Add proerty set by azure backup
 
