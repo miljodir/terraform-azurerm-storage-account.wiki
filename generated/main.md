@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.8.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.8.1"
 
   # also any inputs for the module (see below)
 }
@@ -77,7 +77,7 @@ module "main" {
 | <a name="input_min_tls_version"></a> [min\_tls\_version](#input\_min\_tls\_version) | Minimum TLS version. Defaults to 1.2 as the older ones are considered insecure. | `string` | `"TLS1_2"` | no |
 | <a name="input_network_rules"></a> [network\_rules](#input\_network\_rules) | Network rules restricing access to the storage account. | <pre>object({<br>    default_action      = optional(string, "Deny")<br>    bypass              = optional(list(string), ["None"]),<br>    ip_rules            = optional(list(string), []),<br>    subnet_ids          = optional(list(string)),<br>    private_link_access = optional(list(object({ endpoint_resource_id = string, endpoint_tenant_id = string })), [])<br>  })</pre> | <pre>{<br>  "bypass": [<br>    "None"<br>  ],<br>  "default_action": "Deny",<br>  "ip_rules": [],<br>  "private_link_access": [],<br>  "subnet_ids": []<br>}</pre> | no |
 | <a name="input_nfsv3_enabled"></a> [nfsv3\_enabled](#input\_nfsv3\_enabled) | Is the NFS protocol enabled for the Blob service? Defaults to false. | `bool` | `false` | no |
-| <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `null` | no |
+| <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `[]` | no |
 | <a name="input_provisioned_billing_model_version"></a> [provisioned\_billing\_model\_version](#input\_provisioned\_billing\_model\_version) | The provisioned billing model version of the storage account. Possible values are null and `V2`. Defaults to null. | `string` | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
 | <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
@@ -102,6 +102,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.1 (2025-11-19)
+* PR [#24](https://github.com/miljodir/terraform-azurerm-storage-account/pull/24) - fix-private-endpoints-default-value
+
+```
+Fix incorrect default value for var.private_endpoints
+```
+
 ## 1.8.0 (2025-09-25)
 * PR [#22](https://github.com/miljodir/terraform-azurerm-storage-account/pull/22) - Support provisioned v2 tier for Azure files
 
