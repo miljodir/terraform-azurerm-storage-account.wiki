@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.9.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.10.0"
 
   # also any inputs for the module (see below)
 }
@@ -60,7 +60,7 @@ module "main" {
 | <a name="input_account_kind"></a> [account\_kind](#input\_account\_kind) | The type of storage account. Defaults to StorageV2. Valid options are BlobStorage, BlockBlobStorage, FileStorage, Storage and StorageV2. | `string` | `"StorageV2"` | no |
 | <a name="input_allow_nested_items_to_be_public"></a> [allow\_nested\_items\_to\_be\_public](#input\_allow\_nested\_items\_to\_be\_public) | Allow nested items to be public? Defaults to false. | `bool` | `false` | no |
 | <a name="input_allowed_copy_scope"></a> [allowed\_copy\_scope](#input\_allowed\_copy\_scope) | Limit the copy scope of incoming data to the storage account. Defaults to AAD. | `string` | `"AAD"` | no |
-| <a name="input_azure_files_authentication"></a> [azure\_files\_authentication](#input\_azure\_files\_authentication) | - `directory_type` - (Required) Specifies the directory service used. Possible values are `AADDS`, `AD` and `AADKERB`.<br><br>---<br>`active_directory` block supports the following:<br>- `domain_guid` - (Required) Specifies the domain GUID.<br>- `domain_name` - (Required) Specifies the primary domain that the AD DNS server is authoritative for.<br>- `domain_sid` - (Required) Specifies the security identifier (SID).<br>- `forest_name` - (Required) Specifies the Active Directory forest.<br>- `netbios_domain_name` - (Required) Specifies the NetBIOS domain name.<br>- `storage_sid` - (Required) Specifies the security identifier (SID) for Azure Storage. | <pre>object({<br>    directory_type = string<br>    active_directory = optional(object({<br>      domain_guid         = optional(string, null)<br>      domain_name         = optional(string, null)<br>      domain_sid          = optional(string, " ")<br>      forest_name         = optional(string, " ")<br>      netbios_domain_name = optional(string, " ")<br>      storage_sid         = optional(string, " ")<br>    }))<br>  })</pre> | `null` | no |
+| <a name="input_azure_files_authentication"></a> [azure\_files\_authentication](#input\_azure\_files\_authentication) | - `directory_type` - (Required) Specifies the directory service used. Possible values are `AADDS`, `AD` and `AADKERB`.<br><br>---<br>`active_directory` block supports the following:<br>- `domain_guid` - (Required) Specifies the domain GUID.<br>- `domain_name` - (Required) Specifies the primary domain that the AD DNS server is authoritative for.<br>- `domain_sid` - (Required) Specifies the security identifier (SID).<br>- `forest_name` - (Required) Specifies the Active Directory forest.<br>- `netbios_domain_name` - (Required) Specifies the NetBIOS domain name.<br>- `storage_sid` - (Required) Specifies the security identifier (SID) for Azure Storage. | <pre>object({<br>    directory_type                 = string<br>    default_share_level_permission = optional(string, "None")<br>    active_directory = optional(object({<br>      domain_guid         = optional(string, null)<br>      domain_name         = optional(string, null)<br>      domain_sid          = optional(string, " ")<br>      forest_name         = optional(string, " ")<br>      netbios_domain_name = optional(string, " ")<br>      storage_sid         = optional(string, " ")<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_blob_properties"></a> [blob\_properties](#input\_blob\_properties) | Specifies blob service properties. | <pre>object({<br>    versioning_enabled            = optional(bool)<br>    change_feed_enabled           = optional(bool)<br>    change_feed_retention_in_days = optional(number)<br>    last_access_time_enabled      = optional(bool)<br>  })</pre> | `null` | no |
 | <a name="input_blob_soft_delete_retention_days"></a> [blob\_soft\_delete\_retention\_days](#input\_blob\_soft\_delete\_retention\_days) | Specifies the number of days that the blob should be retained, between 1 and 365 days. Defaults to 7 | `number` | `7` | no |
 | <a name="input_change_feed_enabled"></a> [change\_feed\_enabled](#input\_change\_feed\_enabled) | Is the blob service properties for change feed events enabled? Defaults to false. | `bool` | `false` | no |
@@ -103,6 +103,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.10.0 (2026-03-20)
+* PR [#26](https://github.com/miljodir/terraform-azurerm-storage-account/pull/26) - adds default_share_level_permission to azure_files_authentication
+
+```
+adds default_share_level_permission to azure_files_authentication
+```
+
 ## 1.9.0 (2025-11-28)
 * PR [#25](https://github.com/miljodir/terraform-azurerm-storage-account/pull/25) - add more granular control over versioning and change feed
 
