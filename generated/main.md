@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.10.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.11.0"
 
   # also any inputs for the module (see below)
 }
@@ -26,14 +26,14 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 3.0, < 5.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 4.0, < 6.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | > 3.0, < 5.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | > 4.0, < 6.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 
 ## Modules
@@ -49,6 +49,7 @@ module "main" {
 | [azurerm_advanced_threat_protection.atp](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/advanced_threat_protection) | resource |
 | [azurerm_private_endpoint.pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_storage_account.account](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
+| [azurerm_storage_account_static_website.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account_static_website) | resource |
 | [random_string.unique](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) | resource |
 
 ## Inputs
@@ -103,6 +104,14 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.11.0 (2026-07-29)
+* PR [#27](https://github.com/miljodir/terraform-azurerm-storage-account/pull/27) - Multi-repo update: support azurerm 5.0
+
+```
+Upgrades the module's constraints to work with azurerm 5.0
+Fixes breaking changes in the upgrade (if any)
+```
+
 ## 1.10.0 (2026-03-20)
 * PR [#26](https://github.com/miljodir/terraform-azurerm-storage-account/pull/26) - adds default_share_level_permission to azure_files_authentication
 
