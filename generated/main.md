@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.11.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.11.1"
 
   # also any inputs for the module (see below)
 }
@@ -104,6 +104,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.11.1 (2026-07-30)
+* PR [#28](https://github.com/miljodir/terraform-azurerm-storage-account/pull/28) - Fix storage account allow network rule drift
+
+```
+Fix perpetual network rule drift when storage accounts use Allow with bypass rules.
+```
+
 ## 1.11.0 (2026-07-29)
 * PR [#27](https://github.com/miljodir/terraform-azurerm-storage-account/pull/27) - Multi-repo update: support azurerm 5.0
 
