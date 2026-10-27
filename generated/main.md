@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.11.1"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.12.0"
 
   # also any inputs for the module (see below)
 }
@@ -25,7 +25,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7, < 2.0 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 4.0, < 6.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
@@ -59,6 +59,7 @@ module "main" {
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource Group Name where resources should be placed. | `string` | n/a | yes |
 | <a name="input_access_tier"></a> [access\_tier](#input\_access\_tier) | The access tier for the storage account. Defaults to Hot. | `string` | `"Hot"` | no |
 | <a name="input_account_kind"></a> [account\_kind](#input\_account\_kind) | The type of storage account. Defaults to StorageV2. Valid options are BlobStorage, BlockBlobStorage, FileStorage, Storage and StorageV2. | `string` | `"StorageV2"` | no |
+| <a name="input_allow_known_public_ips"></a> [allow\_known\_public\_ips](#input\_allow\_known\_public\_ips) | Allow known public IPs and enable public network access. Null retains inference from a d-* resource group name; false disables the override and known IP lookup/rules, but does not override public\_network\_access\_enabled. | `bool` | `null` | no |
 | <a name="input_allow_nested_items_to_be_public"></a> [allow\_nested\_items\_to\_be\_public](#input\_allow\_nested\_items\_to\_be\_public) | Allow nested items to be public? Defaults to false. | `bool` | `false` | no |
 | <a name="input_allowed_copy_scope"></a> [allowed\_copy\_scope](#input\_allowed\_copy\_scope) | Limit the copy scope of incoming data to the storage account. Defaults to AAD. | `string` | `"AAD"` | no |
 | <a name="input_azure_files_authentication"></a> [azure\_files\_authentication](#input\_azure\_files\_authentication) | - `directory_type` - (Required) Specifies the directory service used. Possible values are `AADDS`, `AD` and `AADKERB`.<br><br>---<br>`active_directory` block supports the following:<br>- `domain_guid` - (Required) Specifies the domain GUID.<br>- `domain_name` - (Required) Specifies the primary domain that the AD DNS server is authoritative for.<br>- `domain_sid` - (Required) Specifies the security identifier (SID).<br>- `forest_name` - (Required) Specifies the Active Directory forest.<br>- `netbios_domain_name` - (Required) Specifies the NetBIOS domain name.<br>- `storage_sid` - (Required) Specifies the security identifier (SID) for Azure Storage. | <pre>object({<br>    directory_type                 = string<br>    default_share_level_permission = optional(string, "None")<br>    active_directory = optional(object({<br>      domain_guid         = optional(string, null)<br>      domain_name         = optional(string, null)<br>      domain_sid          = optional(string, " ")<br>      forest_name         = optional(string, " ")<br>      netbios_domain_name = optional(string, " ")<br>      storage_sid         = optional(string, " ")<br>    }))<br>  })</pre> | `null` | no |
@@ -79,12 +80,14 @@ module "main" {
 | <a name="input_min_tls_version"></a> [min\_tls\_version](#input\_min\_tls\_version) | Minimum TLS version. Defaults to 1.2 as the older ones are considered insecure. | `string` | `"TLS1_2"` | no |
 | <a name="input_network_rules"></a> [network\_rules](#input\_network\_rules) | Network rules restricing access to the storage account. | <pre>object({<br>    default_action      = optional(string, "Deny")<br>    bypass              = optional(list(string), ["None"]),<br>    ip_rules            = optional(list(string), []),<br>    subnet_ids          = optional(list(string)),<br>    private_link_access = optional(list(object({ endpoint_resource_id = string, endpoint_tenant_id = string })), [])<br>  })</pre> | <pre>{<br>  "bypass": [<br>    "None"<br>  ],<br>  "default_action": "Deny",<br>  "ip_rules": [],<br>  "private_link_access": [],<br>  "subnet_ids": []<br>}</pre> | no |
 | <a name="input_nfsv3_enabled"></a> [nfsv3\_enabled](#input\_nfsv3\_enabled) | Is the NFS protocol enabled for the Blob service? Defaults to false. | `bool` | `false` | no |
+| <a name="input_private_dns_zone_ids"></a> [private\_dns\_zone\_ids](#input\_private\_dns\_zone\_ids) | Existing private DNS zone resource IDs keyed by private endpoint subresource (for example file). Empty or omitted lists do not create a DNS zone group. | `map(list(string))` | `{}` | no |
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `[]` | no |
 | <a name="input_provisioned_billing_model_version"></a> [provisioned\_billing\_model\_version](#input\_provisioned\_billing\_model\_version) | The provisioned billing model version of the storage account. Possible values are null and `V2`. Defaults to null. | `string` | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Is public network access enabled? Defaults to true. | `bool` | `true` | no |
 | <a name="input_purpose"></a> [purpose](#input\_purpose) | Purpose of your storage account. | `string` | `"sa"` | no |
 | <a name="input_restore_policy_days"></a> [restore\_policy\_days](#input\_restore\_policy\_days) | Specifies the number of days that the restore policy should be retained, between 1 and 365 days. Defaults to 7 | `number` | `30` | no |
 | <a name="input_sftp_enabled"></a> [sftp\_enabled](#input\_sftp\_enabled) | Is SFTP enabled? Defaults to false. | `bool` | `false` | no |
+| <a name="input_share_properties"></a> [share\_properties](#input\_share\_properties) | Azure Files service properties, including FileStorage accounts. Null leaves share properties unmanaged; omitted nested properties use provider defaults. | <pre>object({<br>    retention_policy = optional(object({<br>      days = number<br>    }))<br>    smb = optional(object({<br>      versions                        = optional(set(string))<br>      authentication_types            = optional(set(string))<br>      kerberos_ticket_encryption_type = optional(set(string))<br>      channel_encryption_type         = optional(set(string))<br>      multichannel_enabled            = optional(bool)<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_shared_access_key_enabled"></a> [shared\_access\_key\_enabled](#input\_shared\_access\_key\_enabled) | Enable or disable shared access key. Defaults to false, as this is somewhat of a security risk. | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The SKUs supported by Microsoft Azure Storage. Defaults to Standard\_RAGRS Valid options are Premium\_LRS, Premium\_ZRS, Standard\_GRS, Standard\_GZRS, Standard\_LRS, Standard\_RAGRS, Standard\_RAGZRS, Standard\_ZRS. | `string` | `"Standard_RAGRS"` | no |
 | <a name="input_static_website"></a> [static\_website](#input\_static\_website) | Static website configuration. | <pre>object({<br>    index_document     = optional(string)<br>    error_404_document = optional(string)<br>  })</pre> | `null` | no |
@@ -104,6 +107,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.12.0 (2026-10-27)
+* PR [#29](https://github.com/miljodir/terraform-azurerm-storage-account/pull/29) - Support private Azure Files storage configuration
+
+```
+Add Azure Files share properties, explicit private endpoint DNS zone IDs, and a known-public-IP opt-out for private accounts. Honor Premium_ZRS instead of forcing Premium_LRS. Require Terraform >= 1.7, < 2.0 for the existing removed block. Existing input defaults and output shapes are retained.
+```
+
 ## 1.11.1 (2026-07-30)
 * PR [#28](https://github.com/miljodir/terraform-azurerm-storage-account/pull/28) - Fix storage account allow network rule drift
 
