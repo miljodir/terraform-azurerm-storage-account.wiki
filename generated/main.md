@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.13.0"
+  source = "git@github.com:miljodir/terraform-azurerm-storage-account?ref=1.13.1"
 
   # also any inputs for the module (see below)
 }
@@ -79,7 +79,7 @@ module "main" {
 | <a name="input_last_access_time_enabled"></a> [last\_access\_time\_enabled](#input\_last\_access\_time\_enabled) | Is the last access time based tracking enabled? Default to false. | `bool` | `false` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location where resources should be placed. | `string` | `"norwayeast"` | no |
 | <a name="input_min_tls_version"></a> [min\_tls\_version](#input\_min\_tls\_version) | Minimum TLS version. Defaults to 1.2 as the older ones are considered insecure. | `string` | `"TLS1_2"` | no |
-| <a name="input_network_rules"></a> [network\_rules](#input\_network\_rules) | Network rules restricing access to the storage account. | <pre>object({<br/>    default_action      = optional(string, "Deny")<br/>    bypass              = optional(list(string), ["None"]),<br/>    ip_rules            = optional(list(string), []),<br/>    subnet_ids          = optional(list(string)),<br/>    private_link_access = optional(list(object({ endpoint_resource_id = string, endpoint_tenant_id = string })), [])<br/>  })</pre> | <pre>{<br/>  "bypass": [<br/>    "None"<br/>  ],<br/>  "default_action": "Deny",<br/>  "ip_rules": [],<br/>  "private_link_access": [],<br/>  "subnet_ids": []<br/>}</pre> | no |
+| <a name="input_network_rules"></a> [network\_rules](#input\_network\_rules) | Network rules restricting access to the storage account. Allow is explicitly managed; Allow with only AzureServices bypass and no exceptions is normalized to None to avoid AzureRM refresh drift. | <pre>object({<br/>    default_action      = optional(string, "Deny")<br/>    bypass              = optional(list(string), ["None"]),<br/>    ip_rules            = optional(list(string), []),<br/>    subnet_ids          = optional(list(string)),<br/>    private_link_access = optional(list(object({ endpoint_resource_id = string, endpoint_tenant_id = string })), [])<br/>  })</pre> | <pre>{<br/>  "bypass": [<br/>    "None"<br/>  ],<br/>  "default_action": "Deny",<br/>  "ip_rules": [],<br/>  "private_link_access": [],<br/>  "subnet_ids": []<br/>}</pre> | no |
 | <a name="input_nfsv3_enabled"></a> [nfsv3\_enabled](#input\_nfsv3\_enabled) | Is the NFS protocol enabled for the Blob service? Defaults to false. | `bool` | `false` | no |
 | <a name="input_private_dns_zone_ids"></a> [private\_dns\_zone\_ids](#input\_private\_dns\_zone\_ids) | Existing private DNS zone resource IDs keyed by private endpoint subresource (for example file). Empty or omitted lists do not create a DNS zone group. | `map(list(string))` | `{}` | no |
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | List of private endpoints that should be enabled. Supported values: blob, blob\_secondary, table, table\_secondary, queue, queue\_secondary, file, file\_secondary, web, web\_secondary, dfs, dfs\_secondary | `list(any)` | `[]` | no |
@@ -108,6 +108,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.13.1 (2026-11-16)
+* PR [#33](https://github.com/miljodir/terraform-azurerm-storage-account/pull/33) - Fix Allow firewall transitions without reintroducing network rule drift
+
+```
+Fix existing storage accounts not switching from Deny to Allow. Explicitly manage Allow firewall rules and normalize only AzureRM's Allow/AzureServices/no-exceptions refresh special case to avoid perpetual drift; preserve Deny and other exception configurations.
+```
+
 ## 1.13.0 (2026-10-29)
 * PR [#30](https://github.com/miljodir/terraform-azurerm-storage-account/pull/30) - Add Blob service CORS rules
 
